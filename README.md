@@ -1,46 +1,77 @@
 # Newsly
 
-Lector móvil de noticias de The Guardian en Flutter. La interfaz editorial en español se adapta a teléfonos y tabletas. Los artículos conservan su idioma original.
+Aplicación móvil de noticias construida con Flutter que consume la API de The Guardian.  
 
-## Cómo ejecutar
+## Demostración
 
-Requiere Flutter 3.44 con Dart 3.12 o una versión compatible. Crea `config/.env` a partir de [la plantilla](config/.env.example) y completa `GUARDIAN_API_KEY` con tu clave de [The Guardian Open Platform](https://open-platform.theguardian.com/access/).
+<table>
+  <tr>
+    <td><b>Pantalla principal</b></td>
+    <td><b>Busqueda</b></td>
+    <td><b>Favoritos</b></td>
+  </tr>
+      <tr>
+      <td><img width="369" height="789" alt="Pantalla_principal" src="https://github.com/user-attachments/assets/e17b1abd-bdbe-4fe3-8c74-19fba39cef8a" /></td>
+       <td><img width="368" height="789" alt="Pantalla_busqueda" src="https://github.com/user-attachments/assets/b2256dc5-5e75-4ec4-ae7b-71144b344719" /></td>
+       <td><img width="366" height="791" alt="Favoritos" src="https://github.com/user-attachments/assets/1c12adf9-efa8-40b4-ae6f-f20410f74527" /></td>
+   </tr>
+</table>
 
-```sh
-flutter pub get
-flutter run
-```
+## Características principales
 
-Ejecuta la app en un teléfono, emulador de Android o simulador de iOS. El riel lateral aparece a partir de 760 píxeles lógicos de ancho. En pantallas más estrechas, la navegación se ubica al pie.
+- **Inicio**: Noticia destacada + lista de artículos por sección
+- **Búsqueda** con debounce (evita peticiones innecesarias)
+- **Detalle de artículo** con tiempo estimado de lectura
+- **Favoritos offline** (Hive) — se pueden leer sin conexión
+- **Pull-to-refresh** que conserva los datos anteriores mientras recarga
+- **Navegación adaptable**: Bottom Navigation en móvil / Navigation Rail en tablet
+- Manejo diferenciado de errores (sin conexión, timeout, cuota, API key inválida, etc.)
 
-`config/.env` está excluido de Git. El archivo se incluye dentro de las compilaciones locales que lo tienen presente. Si distribuyes un binario, usa un servicio intermedio para mantener la clave en el servidor. Las compilaciones sin clave muestran un estado de configuración.
+## Stack tecnológico
 
-## Funcionalidades
-
-- **Inicio** muestra una noticia destacada y las publicaciones recientes de la sección seleccionada.
-- **Búsqueda** consulta Guardian al dejar de escribir o pulsar Intro. Cada sección conserva su navegación al cambiar de pestaña.
-- **Detalle** muestra el texto, la autoría, la fecha, un tiempo de lectura estimado y el enlace a la publicación original.
-- **Favoritos** guarda el contenido de los artículos en Hive. Al guardar desde una lista, Newsly obtiene el detalle antes de escribirlo. Luego puedes leer el texto y quitar el favorito sin conexión, incluso tras reiniciar la app. Las imágenes dependen de la caché disponible.
-- **Actualización** al deslizar hacia abajo en Inicio, Buscar y Favoritos. Si falla una actualización, las noticias de la pantalla siguen visibles mientras puedes reintentar.
+| Tecnología | Uso |
+|------------|-----|
+| Flutter + Dart | Framework |
+| flutter_bloc | Manejo de estado |
+| GetIt | Inyección de dependencias |
+| Dio | Cliente HTTP |
+| Hive | Persistencia local (favoritos) |
+| dartz | Manejo de errores (`Either`) |
+| go_router | Navegación |
+| Equatable | Comparación de estados y entidades |
 
 ## Arquitectura
 
-| Área | Responsabilidad |
-| --- | --- |
-| `lib/core` | Service locator con GetIt, cliente e interceptor de Dio, fallos, excepciones, `BaseUseCase` y utilidades. |
-| `lib/features/news/domain` | Entidades, contrato de repositorio y casos de uso con `Either<Failure, T>` de dartz. |
-| `lib/features/news/data` | Fuentes Guardian y Hive, modelos de persistencia y repositorio. |
-| `lib/features/news/presentation` | BLoCs con eventos y estados por pantalla, páginas, widgets y rutas nombradas de go_router. |
+El proyecto sigue **Clean Architecture** organizada por features:
 
-El cliente espacia las solicitudes a The Guardian. La interfaz distingue pérdida de conexión, tiempo de espera, acceso rechazado, contenido no disponible, cuota, fallos del servidor y respuestas inesperadas.
+lib/
 
-## Verificación
+├── core/                   Infraestructura compartida
 
-```sh
-flutter analyze
-flutter test
-```
+│   ├── di/                 Inyección de dependencias (GetIt)
 
-Las pruebas usan respuestas controladas y un almacén Hive temporal. Cubren la búsqueda, la navegación adaptable, los fallos de red y la reapertura de favoritos sin conexión.
+│   ├── error/              Failure + manejo de errores
 
-Las fuentes Manrope y Source Serif 4 se incluyen con sus [licencias OFL](assets/fonts/).
+│   ├── network/            Cliente Dio + interceptor
+
+│   └── usecases/           BaseUseCase
+
+│
+
+└── features/news/
+
+├── domain/             Entidades, contratos y casos de uso
+
+├── data/               Data sources (API + Hive), models y repositorio
+
+└── presentation/       BLoCs, páginas, widgets y navegación
+
+## Cómo ejecutar
+
+1. Clona el repositorio
+2. Crea el archivo `config/.env` a partir de `config/.env.example`
+3. Agrega tu API key de [The Guardian Open Platform](https://open-platform.theguardian.com/access/)
+
+```bash
+flutter pub get
+flutter run
