@@ -8,17 +8,16 @@ import 'package:newsly/features/news/presentation/bloc/read_state.dart';
 import 'package:newsly/features/news/presentation/theme/news_theme.dart';
 import 'package:newsly/features/news/presentation/widgets/news_status.dart';
 
-/// Prepara Flutter y monta la pantalla de arranque de Newsly.
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   runApp(const _NewslyBootstrap());
 }
 
 class _NewslyBootstrap extends StatefulWidget {
-  /// Crea el widget que prepara las dependencias de la aplicación.
+  // Crea el widget que prepara las dependencias de la aplicacion
   const _NewslyBootstrap();
 
-  /// Crea el estado que controla el arranque y sus reintentos.
+  // Crea el estado que controla el arranque y sus reintentos
   @override
   State<_NewslyBootstrap> createState() => _NewslyBootstrapState();
 }
@@ -26,7 +25,7 @@ class _NewslyBootstrap extends StatefulWidget {
 class _NewslyBootstrapState extends State<_NewslyBootstrap> {
   Future<GetIt> _initializing = initializeDependencies();
 
-  /// Muestra la aplicación cuando está lista o presenta la carga y el reintento.
+  // Muestra la aplicacion cuando esta lista o presenta la carga y el reintento
   @override
   Widget build(BuildContext context) {
     return FutureBuilder<GetIt>(
