@@ -8,7 +8,7 @@ import 'package:newsly/features/news/presentation/bloc/news_list/news_list_state
 import 'package:newsly/features/news/presentation/bloc/read_state.dart';
 
 class NewsListBloc extends Bloc<NewsListEvent, NewsListState> {
-  /// Inicia el listado en la sección Todo y registra los eventos de consulta.
+  // Inicia el listado en la seccion "Todo" y registra los eventos de consulta
   NewsListBloc(this._getTopNews)
     : super(const NewsListState(NewsSection.all, ReadState.loading())) {
     on<NewsListRefreshed>(_onRefreshed);
@@ -18,7 +18,7 @@ class NewsListBloc extends Bloc<NewsListEvent, NewsListState> {
   final GetTopNews _getTopNews;
   var _request = 0;
 
-  /// Mantiene activo el indicador del gesto hasta concluir la actualización.
+  // Mantiene activo el indicador del gesto hasta concluir la actualizacion
   Future<void> refresh() {
     if (isClosed) return Future.value();
     final completion = Completer<void>();
@@ -26,7 +26,7 @@ class NewsListBloc extends Bloc<NewsListEvent, NewsListState> {
     return completion.future;
   }
 
-  /// Vuelve a consultar la sección conservando los titulares visibles durante la carga.
+  // Vuelve a consultar la seccion conservando los titulares visibles durante la carga
   Future<void> _onRefreshed(
     NewsListRefreshed event,
     Emitter<NewsListState> emit,
@@ -38,7 +38,7 @@ class NewsListBloc extends Bloc<NewsListEvent, NewsListState> {
     }
   }
 
-  /// Carga la nueva sección cuando cambia el filtro.
+  // Carga la nueva seccion cuando cambia el filtro
   Future<void> _onSectionSelected(
     NewsSectionSelected event,
     Emitter<NewsListState> emit,
@@ -48,7 +48,7 @@ class NewsListBloc extends Bloc<NewsListEvent, NewsListState> {
     }
   }
 
-  /// Publica el resultado del listado si la solicitud sigue siendo la más reciente.
+  // Publica el resultado del listado si la solicitud sigue siendo la mas reciente
   Future<void> _load(
     NewsSection section,
     List<Article>? previous,

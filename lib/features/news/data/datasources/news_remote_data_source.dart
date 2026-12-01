@@ -5,9 +5,8 @@ import 'package:newsly/core/error/failure.dart';
 import 'package:newsly/features/news/domain/entities/article.dart';
 import 'package:newsly/features/news/data/models/article_record.dart';
 
-/// Cliente de contenido público de The Guardian.
 class NewsRemoteDataSource {
-  /// Recibe el cliente HTTP que se usará para consultar The Guardian.
+  // Recibe el cliente HTTP que se usara para consultar The Guardian
   const NewsRemoteDataSource(this._dio);
 
   static const _previewFields =
@@ -15,7 +14,7 @@ class NewsRemoteDataSource {
 
   final Dio _dio;
 
-  /// Consulta noticias por sección o por relevancia de la búsqueda.
+  // Consulta noticias por seccion o por relevancia de la busqueda
   Future<List<Article>> list({String? sectionId, String query = ''}) async {
     final response = await _get('/search', {
       'page-size': query.isEmpty ? 12 : 20,
@@ -34,7 +33,7 @@ class NewsRemoteDataSource {
     ];
   }
 
-  /// Valida el identificador y solicita el artículo con su texto completo.
+  // Valida el identificador y solicita el artículo completo
   Future<Article> detail(String id) async {
     final segments = id.split('/');
     if (segments.any((part) => part.isEmpty || part == '.' || part == '..')) {
@@ -47,7 +46,7 @@ class NewsRemoteDataSource {
     return ArticleRecord.fromGuardian(_asMap(response['content']));
   }
 
-  /// Ejecuta la solicitud y extrae el contenido de una respuesta válida.
+  // Ejecuta la solicitud, valida el status y devuelve el contenido a un Map
   Future<Map<String, Object?>> _get(
     String path,
     Map<String, Object> parameters,
@@ -60,7 +59,7 @@ class NewsRemoteDataSource {
     return response;
   }
 
-  /// Valida que el valor recibido sea un objeto JSON.
+  // Valida que el valor recibido sea un objeto JSON
   static Map<String, Object?> _asMap(Object? value) {
     if (value is Map<String, Object?>) return value;
     throw const FormatException('Se esperaba un objeto JSON');

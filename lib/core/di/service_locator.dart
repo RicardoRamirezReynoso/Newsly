@@ -17,11 +17,12 @@ import 'package:newsly/features/news/presentation/bloc/news_detail/news_detail_b
 import 'package:newsly/features/news/presentation/bloc/news_list/news_list_bloc.dart';
 import 'package:newsly/features/news/presentation/bloc/search/search_bloc.dart';
 
-/// Abre Hive antes de registrar las dependencias que usan almacenamiento local.
+//Carga las variables de entorno
 Future<GetIt> initializeDependencies() async {
   final services = GetIt.instance;
   await dotenv.load(fileName: 'config/.env', isOptional: true);
   final key = dotenv.maybeGet('GUARDIAN_API_KEY')?.trim() ?? '';
+  // Inicializa Hive y abre la caja de favoritos
   await Hive.initFlutter();
   final box = await Hive.openBox<String>(NewsLocalDataSource.boxName);
 

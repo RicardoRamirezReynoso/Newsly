@@ -12,7 +12,7 @@ abstract final class NewsPalette {
 }
 
 abstract final class NewsType {
-  /// Construye el estilo editorial de los titulares con tamaño y peso configurables.
+  // Construye el estilo editorial de los titulares con tamaño y peso 
   static TextStyle serif(
     double size, {
     double weight = 650,
@@ -27,7 +27,7 @@ abstract final class NewsType {
     color: NewsPalette.ink,
   );
 
-  /// Construye el estilo de lectura y controles con tamaño, peso y color configurables.
+  // Construye el estilo de lectura y controles con tamaño, peso y color
   static TextStyle sans(
     double size, {
     double weight = 500,
@@ -44,7 +44,7 @@ abstract final class NewsType {
   );
 }
 
-/// Aplica la paleta, la tipografía y los estilos de controles de Newsly.
+// Aplica la paleta, la tipografia y los estilos de controles de Newsly
 ThemeData newsTheme() {
   final scheme = ColorScheme.fromSeed(
     seedColor: NewsPalette.ink,

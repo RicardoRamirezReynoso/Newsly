@@ -1,7 +1,6 @@
 import 'package:intl/intl.dart';
 
-/// Muestra el tiempo transcurrido para publicaciones recientes y la fecha para las
-/// anteriores.
+// Muestra el tiempo transcurrido para publicaciones
 String relativeDate(DateTime? value, {DateTime? now}) {
   if (value == null) return '';
   final difference = (now ?? DateTime.now()).difference(value);

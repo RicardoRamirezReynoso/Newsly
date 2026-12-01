@@ -3,7 +3,7 @@ import 'package:newsly/features/news/domain/entities/article.dart';
 import 'package:newsly/features/news/domain/repositories/news_repository.dart';
 
 class ToggleFavoriteParams {
-  /// Identifica el artículo y si ya está guardado para decidir la operación.
+  // Identifica el articulo y si ya esta guardado, para decidir la operacion
   const ToggleFavoriteParams(this.article, {required this.isSaved});
 
   final Article article;
@@ -11,11 +11,11 @@ class ToggleFavoriteParams {
 }
 
 class ToggleFavorite implements BaseUseCase<Article?, ToggleFavoriteParams> {
-  /// Recibe el repositorio que guarda o retira los favoritos.
+  // Recibe el repositorio que guarda o retira los favoritos
   const ToggleFavorite(this._repository);
   final NewsRepository _repository;
 
-  /// Devuelve el artículo persistido o `null` cuando se retira de favoritos.
+  // Devuelve el articulo persistido o "null" cuando se retira de favoritos
   @override
   Future<NewsResult<Article?>> call(ToggleFavoriteParams params) async {
     if (params.isSaved) {

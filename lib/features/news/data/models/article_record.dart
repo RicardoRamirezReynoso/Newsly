@@ -2,9 +2,8 @@ import 'package:html/parser.dart' as html;
 
 import 'package:newsly/features/news/domain/entities/article.dart';
 
-/// Convierte las respuestas de Guardian y los registros Hive a entidades.
+// Convierte las respuestas de Guardian y los registros Hive a entidades
 abstract final class ArticleRecord {
-  /// Extrae los campos de The Guardian y limpia el HTML del resumen y la autoría.
   static Article fromGuardian(Map<String, Object?> json) {
     final fields = _map(json['fields']);
     return fromLocal({
@@ -24,7 +23,7 @@ abstract final class ArticleRecord {
     });
   }
 
-  /// Valida los datos esenciales y convierte los campos opcionales a sus tipos.
+  // Valida los datos esenciales, convierte los campos opcionales a sus tipos y devuelve el objeto Article
   static Article fromLocal(Map<Object?, Object?> record) {
     final id = _string(record['id']);
     final title = _string(record['title']);
@@ -52,7 +51,7 @@ abstract final class ArticleRecord {
     );
   }
 
-  /// Convierte la entidad en un registro que se puede guardar como JSON.
+  // Convierte la entidad en un registro que se puede guardar como JSON
   static Map<String, Object?> toLocal(Article article) => {
     'id': article.id,
     'title': article.title,
@@ -69,17 +68,17 @@ abstract final class ArticleRecord {
     'bodyText': article.bodyText,
   };
 
-  /// Lee un mapa o usa uno vacío cuando faltan los campos.
+  // Lee un mapa o usa uno vacío cuando faltan los campos
   static Map<Object?, Object?> _map(Object? value) =>
       value is Map<Object?, Object?> ? value : const {};
 
-  /// Quita espacios sobrantes y trata los valores vacíos como ausentes.
+  // Quita espacios sobrantes y trata los valores vacíos como ausentes
   static String? _string(Object? value) {
     if (value is! String || value.trim().isEmpty) return null;
     return value.trim();
   }
 
-  /// Extrae el texto del HTML y normaliza los espacios.
+  // Extrae el texto del HTML y normaliza los espacios
   static String _plainText(Object? value) {
     final markup = _string(value);
     if (markup == null) return '';
@@ -91,7 +90,7 @@ abstract final class ArticleRecord {
         '';
   }
 
-  /// Indica si la dirección usa HTTP o HTTPS e incluye un servidor.
+  // Indica si la dirección usa HTTP o HTTPS e incluye un servidor
   static bool _isWebUrl(Uri uri) =>
       (uri.scheme == 'https' || uri.scheme == 'http') && uri.host.isNotEmpty;
 }

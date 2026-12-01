@@ -1,8 +1,7 @@
 import 'package:equatable/equatable.dart';
 
-/// Noticia de The Guardian, con el cuerpo disponible después de abrir el detalle.
+// Noticia de The Guardian, con el cuerpo disponible despues de abrir el detalle
 class Article extends Equatable {
-  /// Reúne los datos de la noticia y, cuando está disponible, su texto completo.
   const Article({
     required this.id,
     required this.title,
@@ -33,16 +32,18 @@ class Article extends Equatable {
   final String bodyHtml;
   final String bodyText;
 
-  /// Indica si el artículo tiene cuerpo en HTML o en texto plano.
+  // Indica si el articulo tiene cuerpo en HTML o en texto plano
   bool get hasBody => bodyHtml.isNotEmpty || bodyText.isNotEmpty;
 
-  /// El tiempo estimado de lectura en minutos, calculado a 220 palabras por minuto.
+  // El tiempo estimado de lectura en minutos, calculado a 220 palabras por minuto
+  // Funcionalidad de experiencia de usuario para que la persona sepa aproximadamente
+  // cuanto tiempo le tomara leer el articulo antes de abrirlo
   int? get readingMinutes {
     final words = wordCount;
     return words == null || words <= 0 ? null : (words / 220).ceil();
   }
 
-  /// Los campos que Equatable usa para comparar las noticias.
+  // Los campos que Equatable usa para comparar las noticias
   @override
   List<Object?> get props => [
     id,
@@ -69,7 +70,7 @@ enum NewsSection {
   culture('Cultura', 'culture'),
   environment('Medio ambiente', 'environment');
 
-  /// Vincula el nombre visible del filtro con la sección de la API.
+  // Vincula el nombre visible del filtro con la seccion de la API
   const NewsSection(this.label, this.apiId);
 
   final String label;

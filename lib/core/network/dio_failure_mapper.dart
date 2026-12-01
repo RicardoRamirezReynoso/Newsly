@@ -2,7 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:newsly/core/error/exceptions.dart';
 import 'package:newsly/core/error/failure.dart';
 
-/// Traduce los errores de transporte en fallos aptos para la interfaz.
+// Traduce los errores de transporte en fallos para la interfaz
 Failure guardianFailure(DioException error) {
   final status = error.response?.statusCode;
   final kind = switch (error.type) {

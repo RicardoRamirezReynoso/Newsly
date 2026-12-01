@@ -27,8 +27,7 @@ const _record = {
   },
 };
 
-/// Registra las pruebas del repositorio con solicitudes controladas y una caja de Hive
-/// temporal.
+// Registra las pruebas del repositorio con solicitudes controladas y una caja de Hive temporal
 void main() {
   late Directory directory;
   late Box<String> box;
@@ -222,7 +221,7 @@ void main() {
   });
 }
 
-/// Construye una respuesta exitosa con la estructura de The Guardian para las pruebas.
+// Construye una respuesta exitosa con la estructura de The Guardian para las pruebas
 Response<Object?> _ok(RequestOptions options, Map<String, Object?> data) =>
     Response<Object?>(
       requestOptions: options,

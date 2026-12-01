@@ -33,7 +33,7 @@ final _article = Article(
   bodyText: 'Texto completo disponible sin conexión.',
 );
 
-/// Registra las pruebas de navegación móvil, búsqueda, favoritos y actualización.
+// Registra las pruebas de navegacion movil, busqueda, favoritos y actualizacion
 void main() {
   testWidgets('abre el detalle, guarda, reabre sin red y quita en móvil', (
     tester,
@@ -182,7 +182,7 @@ class _NewsRepository implements NewsRepository {
   var headlineRequests = 0;
   Future<NewsResult<List<Article>>> Function(String)? searchHandler;
 
-  /// Devuelve el favorito en memoria o simula una consulta según el estado de conexión.
+  // Devuelve el favorito en memoria o simula una consulta según el estado de conexion
   @override
   Future<NewsResult<Article>> article(String id) async {
     final favorite = saved[id];
@@ -192,12 +192,12 @@ class _NewsRepository implements NewsRepository {
         : right(_article);
   }
 
-  /// Devuelve los artículos guardados en memoria durante la prueba.
+  // Devuelve los articulos guardados en memoria durante la prueba
   @override
   Future<NewsResult<List<Article>>> favorites() async =>
       right(saved.values.toList());
 
-  /// Registra la sección consultada y simula el resultado según la conexión.
+  // Registra la seccion consultada y simula el resultado segun la conexion
   @override
   Future<NewsResult<List<Article>>> headlines(NewsSection section) async {
     headlineRequests++;
@@ -207,21 +207,21 @@ class _NewsRepository implements NewsRepository {
         : right([_article]);
   }
 
-  /// Elimina el artículo guardado en memoria por su identificador.
+  // Elimina el articulo guardado en memoria por su identificador
   @override
   Future<NewsResult<Unit>> removeFavorite(String id) async {
     saved.remove(id);
     return right(unit);
   }
 
-  /// Guarda el artículo en memoria y devuelve la copia guardada.
+  // Guarda el articulo en memoria y devuelve la copia guardada
   @override
   Future<NewsResult<Article>> saveFavorite(Article article) async {
     saved[article.id] = article;
     return right(article);
   }
 
-  /// Registra la consulta y usa una respuesta controlada cuando la prueba la configura.
+  // Registra la consulta y usa una respuesta controlada cuando la prueba la configura
   @override
   Future<NewsResult<List<Article>>> search(String query) async {
     lastQuery = query;

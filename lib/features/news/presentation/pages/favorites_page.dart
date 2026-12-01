@@ -11,11 +11,10 @@ import 'package:newsly/features/news/presentation/widgets/editorial.dart';
 import 'package:newsly/features/news/presentation/widgets/news_status.dart';
 
 class FavoritesPage extends StatelessWidget {
-  /// Crea la página que consulta los guardados desde el BLoC compartido.
+  // Crea la pgina que consulta los guardados desde el BLoC compartido
   const FavoritesPage({super.key});
 
-  /// Presenta el contador, los artículos guardados o el estado de carga, error o lista
-  /// vacía.
+  // Presenta el contador, los articulos guardados o el estado de carga, error o lista vacia
   @override
   Widget build(BuildContext context) {
     final bloc = context.read<FavoritesBloc>();

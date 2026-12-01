@@ -16,8 +16,7 @@ import 'package:newsly/features/news/presentation/widgets/favorite_button.dart';
 import 'package:newsly/features/news/presentation/widgets/news_status.dart';
 
 class NewsDetailPage extends StatelessWidget {
-  /// Recibe el identificador del artículo, la ruta de origen y una vista previa
-  /// opcional.
+  // Recibe el identificador del articulo, la ruta de origen y una vista previa opcional
   const NewsDetailPage({
     super.key,
     required this.id,
@@ -29,7 +28,7 @@ class NewsDetailPage extends StatelessWidget {
   final String parentRoute;
   final Article? preview;
 
-  /// Presenta la vista previa al cargar y añade el cuerpo cuando está disponible.
+  // Presenta la vista previa al cargar y añade el cuerpo cuando esta disponible
   @override
   Widget build(BuildContext context) {
     final bloc = context.read<NewsDetailBloc>();
@@ -77,13 +76,13 @@ class NewsDetailPage extends StatelessWidget {
 }
 
 class _ArticleToolbar extends StatelessWidget {
-  /// Recibe el artículo visible y la acción para volver.
+  // Recibe el articulo visible y la accion para volver
   const _ArticleToolbar({required this.article, required this.onBack});
 
   final Article? article;
   final VoidCallback onBack;
 
-  /// Muestra el botón de regreso, la sección y el marcador si hay un artículo.
+  // Muestra el boton de regreso, la seccion y el marcador si hay un articulo
   @override
   Widget build(BuildContext context) {
     final article = this.article;
@@ -125,12 +124,12 @@ class _ArticleToolbar extends StatelessWidget {
 }
 
 class _ArticleHeader extends StatelessWidget {
-  /// Recibe los datos editoriales que encabezan la lectura.
+  // Recibe los datos editoriales que encabezan la lectura
   const _ArticleHeader(this.article);
 
   final Article article;
 
-  /// Presenta el título, la autoría, la fecha, la duración estimada y la imagen.
+  // Presenta el titulo, la autoria, la fecha, la duracion estimada y la imagen
   @override
   Widget build(BuildContext context) {
     final wide = MediaQuery.sizeOf(context).width >= newsWideBreakpoint;
@@ -219,12 +218,12 @@ class _ArticleHeader extends StatelessWidget {
 }
 
 class _ArticleBody extends StatelessWidget {
-  /// Recibe el artículo que se mostrará en la zona de lectura.
+  // Recibe el articulo que se mostrara en la zona de lectura
   const _ArticleBody(this.article);
 
   final Article article;
 
-  /// Renderiza el cuerpo en HTML o texto y añade el enlace a la fuente.
+  // Renderiza el cuerpo en HTML o texto y añade el enlace a la fuente
   @override
   Widget build(BuildContext context) => SliverMainAxisGroup(
     slivers: [
@@ -275,14 +274,14 @@ class _ArticleBody extends StatelessWidget {
     ],
   );
 
-  /// Abre enlaces HTTP o HTTPS y avisa si la apertura falla.
+  // Abre enlaces HTTP o HTTPS y avisa si la apertura falla
   Future<bool> _open(BuildContext context, Uri? uri) async {
     if (uri == null || !['https', 'http'].contains(uri.scheme)) return false;
     var opened = false;
     try {
       opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
     } on Exception {
-      // El mensaje también cubre plataformas sin un navegador disponible.
+      // El mensaje tambien cubre plataformas sin un navegador disponible
     }
     if (!opened && context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(

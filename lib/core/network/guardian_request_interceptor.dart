@@ -2,8 +2,8 @@ import 'package:dio/dio.dart';
 import 'package:newsly/core/error/exceptions.dart';
 import 'package:newsly/core/error/failure.dart';
 
+// Configura la clave y el intervalo mínimo entre solicitudes
 class GuardianRequestInterceptor extends Interceptor {
-  /// Configura la clave y el intervalo mínimo entre solicitudes.
   GuardianRequestInterceptor(this._apiKey, this._requestSpacing);
 
   final String _apiKey;
@@ -11,7 +11,6 @@ class GuardianRequestInterceptor extends Interceptor {
   final _clock = Stopwatch()..start();
   var _nextRequest = Duration.zero;
 
-  /// Autentica las solicitudes y reserva un turno para respetar la cuota.
   @override
   void onRequest(
     RequestOptions options,

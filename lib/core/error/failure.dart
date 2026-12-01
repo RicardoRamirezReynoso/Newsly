@@ -13,15 +13,15 @@ enum FailureKind {
   unknown,
 }
 
-/// Describe un error que la interfaz puede presentar sin exponer credenciales.
+// Describe un error en la interfaz 
 class Failure extends Equatable {
-  /// Representa un fallo y su código HTTP cuando está disponible.
+  // Representa un fallo y su código HTTP cuando está disponible
   const Failure(this.kind, {this.statusCode});
 
   final FailureKind kind;
   final int? statusCode;
 
-  /// El título breve que identifica el fallo en pantalla.
+  // Título breve que identifica el fallo en pantalla
   String get title => switch (kind) {
     FailureKind.configuration => 'Falta configurar la API',
     FailureKind.connection => 'Sin conexión',
@@ -35,7 +35,7 @@ class Failure extends Equatable {
     FailureKind.unknown => 'Algo salió mal',
   };
 
-  /// El mensaje que explica el fallo y cómo recuperarse cuando es posible.
+  // Mensaje que explica el fallo y cómo recuperarse cuando es posible
   String get message => switch (kind) {
     FailureKind.configuration => 'Configura GUARDIAN_API_KEY en config/.env.',
     FailureKind.connection =>
@@ -54,7 +54,6 @@ class Failure extends Equatable {
     FailureKind.unknown => 'Inténtalo de nuevo en unos instantes.',
   };
 
-  /// La categoría y el código HTTP que identifican fallos equivalentes.
   @override
   List<Object?> get props => [kind, statusCode];
 }

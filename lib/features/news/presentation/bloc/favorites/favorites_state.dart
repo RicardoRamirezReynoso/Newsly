@@ -3,7 +3,7 @@ import 'package:newsly/core/error/failure.dart';
 import 'package:newsly/features/news/domain/entities/article.dart';
 
 class FavoritesState extends Equatable {
-  /// Conserva los favoritos, las operaciones pendientes y cualquier fallo.
+  // Conserva los favoritos, las operaciones pendientes y cualquier fallo
   const FavoritesState({
     this.articles = const [],
     this.busyIds = const {},
@@ -18,10 +18,10 @@ class FavoritesState extends Equatable {
   final Failure? loadFailure;
   final Failure? actionFailure;
 
-  /// Indica si la lista de favoritos contiene el identificador indicado.
+  // Indica si la lista de favoritos contiene el identificador indicado
   bool contains(String id) => articles.any((article) => article.id == id);
 
-  /// Los datos que Equatable compara para detectar cambios en los favoritos.
+  // Los datos que Equatable compara para detectar cambios en los favoritos
   @override
   List<Object?> get props => [
     articles,

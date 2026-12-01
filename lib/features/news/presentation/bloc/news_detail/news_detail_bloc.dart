@@ -4,7 +4,7 @@ import 'package:newsly/features/news/presentation/bloc/news_detail/news_detail_e
 import 'package:newsly/features/news/presentation/bloc/news_detail/news_detail_state.dart';
 
 class NewsDetailBloc extends Bloc<NewsDetailEvent, NewsDetailState> {
-  /// Inicia la carga del detalle y registra el evento para solicitarlo o reintentar.
+  // Inicia la carga del detalle y registra el evento para solicitarlo o reintentar
   NewsDetailBloc(this._getDetail) : super(const NewsDetailState.loading()) {
     on<NewsDetailRequested>(_onRequested);
   }
@@ -12,7 +12,7 @@ class NewsDetailBloc extends Bloc<NewsDetailEvent, NewsDetailState> {
   final GetNewsDetail _getDetail;
   var _request = 0;
 
-  /// Carga el artículo e ignora la respuesta si otra solicitud la reemplazó.
+  // Carga el articulo e ignora la respuesta si otra solicitud la reemplazo
   Future<void> _onRequested(
     NewsDetailRequested event,
     Emitter<NewsDetailState> emit,

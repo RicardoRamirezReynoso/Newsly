@@ -10,7 +10,7 @@ import 'package:newsly/features/news/presentation/widgets/editorial.dart';
 import 'package:newsly/features/news/presentation/navigation/news_destination.dart';
 
 class NewsShell extends StatelessWidget {
-  /// Recibe el navegador de pestañas y si la ruta activa muestra un artículo.
+  // Recibe el navegador de pestañas y si la ruta activa muestra un articulo
   const NewsShell({
     super.key,
     required this.navigation,
@@ -20,7 +20,7 @@ class NewsShell extends StatelessWidget {
   final StatefulNavigationShell navigation;
   final bool showingArticle;
 
-  /// Adapta la navegación al ancho y muestra los errores al modificar favoritos.
+  // Adapta la navegacion al ancho y muestra los errores al modificar favoritos
   @override
   Widget build(BuildContext context) {
     final count = context.select(
@@ -135,7 +135,7 @@ class NewsShell extends StatelessWidget {
     );
   }
 
-  /// Cambia de pestaña o vuelve a su inicio si ya está seleccionada.
+  // Cambia de pestaña o vuelve a su inicio si ya esta seleccionada
   void _select(int index) => navigation.goBranch(
     index,
     initialLocation: index == navigation.currentIndex,
@@ -143,10 +143,10 @@ class NewsShell extends StatelessWidget {
 }
 
 class _Masthead extends StatelessWidget {
-  /// Crea el encabezado de marca compartido por las pestañas.
+  // Crea el encabezado de marca compartido por las pestañas
   const _Masthead();
 
-  /// Muestra el nombre de Newsly junto a la fecha actual.
+  // Muestra el nombre de Newsly junto a la fecha actual
   @override
   Widget build(BuildContext context) {
     final wide = MediaQuery.sizeOf(context).width >= newsWideBreakpoint;
@@ -181,7 +181,7 @@ class _Masthead extends StatelessWidget {
 }
 
 class _DestinationIcon extends StatelessWidget {
-  /// Vincula el icono con su pestaña, su selección y el número de guardados.
+  // Vincula el icono con su pestaña, su selección y el numero de guardados
   const _DestinationIcon(
     this.destination, {
     required this.count,
@@ -192,7 +192,7 @@ class _DestinationIcon extends StatelessWidget {
   final int count;
   final bool selected;
 
-  /// Muestra la variante activa del icono y el contador cuando hay favoritos.
+  // Muestra la variante activa del icono y el contador cuando hay favoritos
   @override
   Widget build(BuildContext context) => Badge(
     backgroundColor: NewsPalette.accent,

@@ -8,7 +8,7 @@ import 'package:newsly/features/news/presentation/bloc/favorites/favorites_event
 import 'package:newsly/features/news/presentation/bloc/favorites/favorites_state.dart';
 
 class FavoritesBloc extends Bloc<FavoritesEvent, FavoritesState> {
-  /// Parte de la carga inicial y registra los eventos de lectura y cambio de favoritos.
+  // Parte de la carga inicial y registra los eventos de lectura y cambio de favoritos
   FavoritesBloc(this._getFavorites, this._toggleFavorite)
     : super(const FavoritesState()) {
     on<FavoritesRequested>(_onRequested);
@@ -19,7 +19,7 @@ class FavoritesBloc extends Bloc<FavoritesEvent, FavoritesState> {
   final ToggleFavorite _toggleFavorite;
   var _loading = false;
 
-  /// Solicita una lectura de Hive y permite esperar a que termine.
+  // Solicita una lectura de Hive y permite esperar a que termine
   Future<void> refresh() {
     if (isClosed) return Future.value();
     final completion = Completer<void>();
@@ -27,7 +27,7 @@ class FavoritesBloc extends Bloc<FavoritesEvent, FavoritesState> {
     return completion.future;
   }
 
-  /// Carga los favoritos evitando leer mientras hay otra carga o cambios pendientes.
+  // Carga los favoritos evitando leer mientras hay otra carga o cambios pendientes
   Future<void> _onRequested(
     FavoritesRequested event,
     Emitter<FavoritesState> emit,
@@ -61,7 +61,7 @@ class FavoritesBloc extends Bloc<FavoritesEvent, FavoritesState> {
     }
   }
 
-  /// Actualiza todas las pantallas después de confirmar la escritura local.
+  // Actualiza todas las pantallas despues de confirmar la escritura local
   Future<void> _onToggled(
     FavoriteToggled event,
     Emitter<FavoritesState> emit,

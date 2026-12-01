@@ -8,8 +8,7 @@ import 'package:newsly/features/news/presentation/bloc/search/search_event.dart'
 import 'package:newsly/features/news/presentation/bloc/search/search_state.dart';
 
 class SearchBloc extends Bloc<SearchEvent, SearchState> {
-  /// Inicia la pantalla sin consulta y registra los eventos de escritura, envío y
-  /// actualización.
+  // Inicia la pantalla sin consulta, registra los eventos de escritura, envío y actualizacion
   SearchBloc(
     this._searchNews, {
     this._debounce = const Duration(milliseconds: 500),
@@ -23,7 +22,7 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
   final Duration _debounce;
   var _request = 0;
 
-  /// Repite la búsqueda activa y permite esperar a que termine.
+  // Repite la busqueda activa y permite esperar a que termine
   Future<void> refresh() {
     if (isClosed) return Future.value();
     final completion = Completer<void>();
@@ -31,7 +30,7 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
     return completion.future;
   }
 
-  /// Ejecuta la consulta actual y avisa al indicador de actualización al concluir.
+  // Ejecuta la consulta actual y avisa al indicador de actualizacion al concluir
   Future<void> _onRefreshed(
     SearchRefreshed event,
     Emitter<SearchState> emit,
@@ -43,7 +42,7 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
     }
   }
 
-  /// Espera a que termine la escritura y descarta las consultas anteriores.
+  // Espera a que termine la escritura y descarta las consultas anteriores
   Future<void> _onQueryChanged(
     SearchQueryChanged event,
     Emitter<SearchState> emit,
@@ -57,8 +56,7 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
     await _load(query, request, null, emit);
   }
 
-  /// Ejecuta la consulta de inmediato y conserva los resultados al repetir el mismo
-  /// término.
+  // Ejecuta la consulta de inmediato y conserva los resultados al repetir el mismo termino
   Future<void> _submit(String input, Emitter<SearchState> emit) {
     final query = input.trim();
     final previous = query == state.query ? state.news.value : null;
@@ -67,7 +65,7 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
     return _load(query, request, previous, emit);
   }
 
-  /// Publica los resultados o el fallo de la consulta que todavía está vigente.
+  // Publica los resultados o el fallo de la consulta que esta vigente
   Future<void> _load(
     String query,
     int request,

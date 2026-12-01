@@ -19,7 +19,7 @@ import 'package:newsly/features/news/presentation/widgets/news_status.dart';
 import 'package:newsly/features/news/presentation/navigation/news_destination.dart';
 import 'package:newsly/features/news/presentation/navigation/news_shell.dart';
 
-/// Mantiene la pila de navegación y el desplazamiento de cada sección.
+// Mantiene la pila de navegacion y el desplazamiento de cada seccion
 GoRouter createNewsRouter(GetIt services) {
   GoRouter.optionURLReflectsImperativeAPIs = true;
   return GoRouter(

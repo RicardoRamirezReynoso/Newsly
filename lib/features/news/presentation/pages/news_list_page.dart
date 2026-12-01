@@ -12,10 +12,10 @@ import 'package:newsly/features/news/presentation/widgets/editorial.dart';
 import 'package:newsly/features/news/presentation/widgets/news_status.dart';
 
 class NewsListPage extends StatelessWidget {
-  /// Crea la página de Inicio que muestra filtros y noticias recientes.
+  // Crea la pagina de "Inicio" que muestra filtros y noticias recientes
   const NewsListPage({super.key});
 
-  /// Presenta los filtros y organiza la portada y el listado según el ancho.
+  // Presenta los filtros, organiza la portada y el listado segun el ancho
   @override
   Widget build(BuildContext context) {
     final bloc = context.read<NewsListBloc>();
@@ -83,13 +83,13 @@ class NewsListPage extends StatelessWidget {
 }
 
 class _SectionFilters extends StatelessWidget {
-  /// Recibe el filtro activo y la acción para cambiar de sección.
+  // Recibe el filtro activo y la accion para cambiar de seccion
   const _SectionFilters({required this.section, required this.onSelect});
 
   final NewsSection section;
   final ValueChanged<NewsSection> onSelect;
 
-  /// Muestra las secciones en una fila desplazable con el filtro activo resaltado.
+  // Muestra las secciones en una fila desplazable con el filtro activo resaltado
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -126,12 +126,12 @@ class _SectionFilters extends StatelessWidget {
 }
 
 class _WideEdition extends StatelessWidget {
-  /// Recibe los artículos que formarán la edición de dos columnas.
+  // Recibe los articulos que formaran la edicion de dos columnas
   const _WideEdition(this.articles);
 
   final List<Article> articles;
 
-  /// Coloca la noticia destacada junto a las publicaciones recientes.
+  // Coloca la noticia destacada junto a las publicaciones recientes
   @override
   Widget build(BuildContext context) => Row(
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -157,12 +157,12 @@ class _WideEdition extends StatelessWidget {
 }
 
 class _FeaturedStory extends StatelessWidget {
-  /// Recibe el artículo destacado de la edición.
+  // Recibe el articulo destacado de la edicion
   const _FeaturedStory(this.article);
 
   final Article article;
 
-  /// Añade la etiqueta de portada y abre el detalle al tocar la tarjeta.
+  // Añade la etiqueta de portada y abre el detalle al tocar la tarjeta
   @override
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -182,13 +182,13 @@ class _FeaturedStory extends StatelessWidget {
 }
 
 class _LatestHeading extends StatelessWidget {
-  /// Recibe la cantidad de noticias recientes y el margen superior.
+  // Recibe la cantidad de noticias recientes y el margen superior
   const _LatestHeading(this.count, {this.top = 23});
 
   final int count;
   final double top;
 
-  /// Muestra el encabezado del listado con el número de noticias.
+  // Muestra el encabezado del listado con el numero de noticias
   @override
   Widget build(BuildContext context) => Padding(
     padding: EdgeInsets.only(top: top, bottom: 10),
@@ -200,13 +200,13 @@ class _LatestHeading extends StatelessWidget {
 }
 
 class _HomeCard extends StatelessWidget {
-  /// Configura la tarjeta de Inicio con la variante compacta cuando corresponde.
+  // Configura la tarjeta de Inicio con la variante compacta cuando corresponde
   const _HomeCard(this.article, {this.compact = false});
 
   final Article article;
   final bool compact;
 
-  /// Muestra el artículo y enlaza con el detalle en la pestaña de Inicio.
+  // Muestra el articulo y enlaza con el detalle en la pestaña de "Inicio"
   @override
   Widget build(BuildContext context) => ArticleCard(
     article,

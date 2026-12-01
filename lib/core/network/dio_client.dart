@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:newsly/core/network/guardian_request_interceptor.dart';
 
-/// Configura la URL base, los tiempos de espera y el interceptor de The Guardian.
+// Configura la URL base, los tiempos de espera y el interceptor de The Guardian
 Dio createGuardianDio(
   String apiKey, {
   Duration requestSpacing = const Duration(milliseconds: 1050),

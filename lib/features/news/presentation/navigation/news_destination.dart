@@ -13,7 +13,7 @@ enum NewsDestination {
     Icons.bookmark_rounded,
   );
 
-  /// Define la ruta, la etiqueta y los iconos de una pestaña.
+  // Define la ruta, la etiqueta y los iconos de una pestaña
   const NewsDestination(this.label, this.path, this.icon, this.selectedIcon);
 
   final String label;
@@ -21,10 +21,10 @@ enum NewsDestination {
   final IconData icon;
   final IconData selectedIcon;
 
-  /// El nombre de la ruta de detalle dentro de esta pestaña.
+  // El nombre de la ruta de detalle dentro de esta pestaña
   String get articleRoute => '$name-article';
 
-  /// Abre el detalle dentro de la pestaña actual con una vista previa del artículo.
+  // Abre el detalle dentro de la pestaña actual con una vista previa del articulo
   void openArticle(BuildContext context, Article article) {
     context.pushNamed(
       articleRoute,
